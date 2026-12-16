@@ -1,0 +1,18 @@
+:root { --site-font: 'Noto Sans', 'Noto Sans KR', sans-serif; font-family: var(--site-font); color: #242344; background: #4c4b82; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+/* Match the page language and language-menu labels to their regional glyphs. */
+[lang]:lang(en) { --site-font: 'Noto Sans', 'Noto Sans KR', sans-serif; }
+[lang]:lang(ko) { --site-font: 'Noto Sans KR', 'Noto Sans', sans-serif; }
+[lang]:lang(ja) { --site-font: 'Noto Sans JP', 'Noto Sans', sans-serif; }
+[lang]:lang(zh-Hans) { --site-font: 'Noto Sans SC', 'Noto Sans', sans-serif; }
+[lang]:lang(zh-Hant) { --site-font: 'Noto Sans TC', 'Noto Sans', sans-serif; }
+[lang] { font-family: var(--site-font); }
+input, select, textarea { font-family: inherit; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #e9dd56; outline-offset: 4px; }
+button, h1, h2, h3, p, figure { margin: 0; }
+button { -webkit-tap-highlight-color: transparent; }
+svg { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

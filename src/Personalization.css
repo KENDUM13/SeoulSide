@@ -1,0 +1,20 @@
+.personalization-controls { margin-top: 18px; text-align: left; }
+.personalization-controls fieldset { min-width: 0; border: 0; border-top: 1px solid #ddd7eb; padding: 16px 0 0; margin: 0; }
+.personalization-controls fieldset + fieldset { margin-top: 18px; }
+.personalization-controls legend { float: left; width: 100%; margin-bottom: 10px; font-size: 20px; font-weight: 700; color: #302c45; }
+.personalization-controls button { font: inherit; font-size: 15px; color: #625773; border: 1px solid #ddd7eb; border-radius: 7px; background: #fff; padding: 8px 7px; text-align: left; overflow-wrap: anywhere; }
+.personalization-controls button:hover { background: #f1eef8; }
+.personalization-controls button[aria-pressed=true] { background: #514b73; border-color: #514b73; color: #fff; }
+.preference-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; clear: both; }
+.preference-days button { text-align: center; }
+.preference-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.preference-times small { display: block; margin-top: 3px; font-size: 11px; }
+.preference-moods { display: grid; gap: 5px; clear: both; }
+.personalized-summary { margin: 12px 0; }
+.personalized-summary .personalized-mood { font-size: 12px; line-height: 1.7; font-weight: 600; color: #40354f; margin-bottom: 8px; }
+.personalized-timing { display: grid; gap: 4px; padding: 10px; font-size: 11px; line-height: 1.7; border-radius: 7px; overflow-wrap: anywhere; background: #f0edf5; color: #635875; }
+.personalized-timing > span { font-weight: 600; }
+.timing-quiet { background: #e7f4ee; color: #286950; }
+.timing-busy { background: #fde9e9; color: #a12d35; }
+.personalized-note { display: block; font-size: 9px; line-height: 1.6; color: #8a8098; margin-top: 6px; }
+.personalized-summary .local-tier-badge { margin-top: 8px; margin-bottom: 0; }

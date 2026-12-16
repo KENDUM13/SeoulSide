@@ -1,0 +1,203 @@
+.welcome-scene {
+  --ground: clamp(36px, 8svh, 84px);
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  background: transparent;
+  color: #cfc9f5;
+}
+
+.welcome-stars { position: absolute; inset: 0 0 var(--ground); pointer-events: none; }
+.welcome-stars span {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: #fff3bc;
+  box-shadow: 0 0 calc(var(--star-size) * 2) #ffe873cc;
+  animation: welcome-twinkle var(--star-duration) ease-in-out var(--star-delay) infinite alternate;
+}
+.welcome-stars span:nth-child(3n) { background: #cfc9f5; box-shadow: 0 0 7px #cfc9f5cc; }
+
+.welcome-copy {
+  position: absolute;
+  z-index: 1;
+  top: 15%;
+  left: 50%;
+  width: min(59%, 870px);
+  transform: translateX(-50%);
+  text-align: center;
+}
+.welcome-title-art { width: 100%; overflow: visible; }
+.welcome-title-stroke {
+  fill: none;
+  stroke: #ffe873;
+  stroke-width: 6.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  visibility: hidden;
+}
+.welcome-written .welcome-title-stroke { stroke-dasharray: none; visibility: visible; }
+.welcome-comet { filter: drop-shadow(0 0 7px #ffe873); }
+.welcome-comet-trail {
+  fill: none;
+  stroke: #ffeaa2;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: .68;
+  filter: drop-shadow(0 0 4px #ffe873);
+}
+.welcome-written :is(.welcome-comet, .welcome-comet-trail) { visibility: hidden; }
+.welcome-description {
+  max-width: 35ch;
+  margin: clamp(12px, 3vh, 29px) auto 0;
+  font-size: clamp(17px, 2.45vw, 34px);
+  line-height: 1.42;
+  opacity: 0;
+}
+.welcome-written .welcome-description { animation: welcome-copy-in 480ms ease-out both; }
+
+.welcome-traveler, .welcome-sign {
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+}
+.welcome-traveler {
+  bottom: var(--ground);
+  left: max(4vw, calc((100% - 1440px) / 2));
+  width: min(25vw, 29svh, 290px);
+  transform: translateX(-110%);
+}
+.welcome-sign {
+  bottom: calc(var(--ground) - 3px);
+  right: max(4vw, calc((100% - 1440px) / 2));
+  width: min(25vw, 30svh, 285px);
+  transform: translateX(110%);
+}
+.welcome-traveler svg, .welcome-sign svg { width: 100%; height: auto; }
+.welcome-written :is(.welcome-traveler, .welcome-sign) {
+  animation: welcome-prop-in 730ms cubic-bezier(.2,.75,.28,1) 480ms both;
+}
+.welcome-start {
+  position: absolute;
+  inset: 12.75% auto auto 2.82%;
+  width: 95.77%;
+  height: 26.81%;
+  display: grid;
+  place-items: center;
+  padding: 0 8% 3% 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #201e4c;
+  font-size: clamp(18px, 3.25vw, 40px);
+  line-height: 1;
+  font-weight: 800;
+  clip-path: polygon(0 15%, 1% 7%, 3% 2%, 7% 0, 76% 0, 80% 2%, 83% 7%, 98% 40%, 100% 48%, 99% 55%, 97% 62%, 83% 93%, 80% 98%, 76% 100%, 7% 100%, 3% 98%, 1% 93%, 0 85%);
+}
+.welcome-start:hover { background: #fff3bc38; }
+.welcome-start:focus-visible {
+  outline: 0;
+  background: #fff3bc55;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.welcome-ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--ground);
+  border-top: 1px solid #8b75c9;
+  background: #292350;
+  z-index: -1;
+}
+
+@keyframes welcome-twinkle { from { opacity: .25; } to { opacity: .95; } }
+@keyframes welcome-copy-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes welcome-prop-in { to { opacity: 1; transform: translateX(0); visibility: visible; } }
+
+@media (max-width: 650px) {
+  .welcome-copy { top: 17%; width: 86%; }
+  .welcome-traveler { left: 6%; width: min(40vw, 28svh); }
+  .welcome-sign { right: 6%; width: min(37vw, 27svh); }
+}
+@media (max-height: 520px) and (min-width: 651px) {
+  .welcome-copy { top: 10%; width: min(52%, 540px); }
+  .welcome-description { font-size: clamp(16px, 2.25vw, 24px); }
+  .welcome-traveler { width: min(25vw, 110px); }
+  .welcome-sign { width: min(25vw, 118px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-stars span { animation: none; opacity: .7; }
+  .welcome-title-stroke { stroke-dasharray: none; }
+  :is(.welcome-comet, .welcome-comet-trail) { visibility: hidden; }
+  .welcome-scene .welcome-description, .welcome-scene :is(.welcome-traveler, .welcome-sign) {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (max-width: 650px) and (max-height: 600px) {
+  .welcome-copy { top: 10%; }
+  .welcome-traveler { width: min(34vw, 22svh); }
+  .welcome-sign { width: min(33vw, 24svh); }
+}
+/* Open the sky and remove the ground while props settle on the viewport floor. */
+.welcome-curtain { position: absolute; inset: 0; background: radial-gradient(ellipse at 54% 110%, #322861, #201e4c 66%); clip-path: inset(0 0 var(--ground)); }
+.welcome-welcome .welcome-curtain { pointer-events: auto; }
+.welcome-welcome .welcome-start { pointer-events: auto; }
+.explorer-surface[hidden] { display: none; }
+.explorer-surface:not([hidden]) { display: contents; }
+.welcome-traveler, .welcome-sign { transition: bottom 1100ms cubic-bezier(.3,0,.2,1), width 1100ms cubic-bezier(.3,0,.2,1), left 1100ms cubic-bezier(.3,0,.2,1), right 1100ms cubic-bezier(.3,0,.2,1); }
+.welcome-leaving .welcome-curtain { animation: welcome-curtain-up 1200ms cubic-bezier(.5,0,.2,1) both; }
+.welcome-explore .welcome-curtain { visibility: hidden; }
+.welcome-scene:is(.welcome-leaving, .welcome-explore) .welcome-traveler { width: 38px; left: 20px; bottom: 0; opacity: 1; visibility: visible; transform: none; animation: none; }
+.welcome-scene:is(.welcome-leaving, .welcome-explore) .welcome-sign { width: 32.4px; right: calc(100% - 100.4px); bottom: 0; opacity: 1; visibility: visible; transform: none; animation: none; }
+.welcome-scene:is(.welcome-leaving, .welcome-explore) .welcome-start { font-size: 6px; pointer-events: none; }
+.welcome-ground { z-index: 0; transition: transform 1100ms cubic-bezier(.3,0,.2,1); }
+.welcome-scene:is(.welcome-leaving, .welcome-explore) .welcome-ground { transform: translateY(100%); }
+.welcome-traveler, .welcome-sign { z-index: 1; }
+@keyframes welcome-curtain-up { from { clip-path: inset(0 0 var(--ground)); transform: translateY(0); } to { clip-path: inset(0 0 100%); transform: translateY(-5%); } }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-leaving .welcome-curtain { animation: none; visibility: hidden; }
+  .welcome-traveler, .welcome-sign { transition: none; }
+}
+.welcome-start { transition: font-size 1100ms cubic-bezier(.3,0,.2,1); }
+@media (prefers-reduced-motion: reduce) { .welcome-start { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .welcome-ground { transition: none; } }
+
+.welcome-idle-meteor {
+  position: absolute; width: 140px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--meteor-color));
+  border-radius: 50%; transform-origin: right center; pointer-events: none;
+  filter: drop-shadow(0 0 5px var(--meteor-color)); animation: welcome-idle-fall var(--meteor-duration, 1500ms) linear both;
+}
+.welcome-idle-meteor::after { content: ''; position: absolute; right: -2px; top: -1px; width: 4px; height: 4px; border-radius: 50%; background: var(--meteor-color); }
+@keyframes welcome-idle-fall {
+  0% { transform: translate(-100%, -50%) rotate(var(--meteor-angle)); opacity: 0; }
+  12% { opacity: .85; }
+  80% { opacity: .85; }
+  100% { transform: translate(calc(-100% + var(--meteor-dx)), calc(-50% + var(--meteor-dy))) rotate(var(--meteor-angle)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .welcome-idle-meteor { display: none; animation: none; } }
+/* One persistent vector wordmark moves from the hero into the header slot. */
+.header-logo-slot { display: block; width: 200px; height: calc(200px * 145 / 565); flex-shrink: 0; }
+.welcome-title-space { display: block; width: 100%; aspect-ratio: 565 / 145; }
+.welcome-logo { --hero-logo-top: 15%; --hero-logo-left: max(20.5%, calc(50% - 435px)); --hero-logo-width: min(59%, 870px); position: absolute; top: var(--hero-logo-top); left: var(--hero-logo-left); width: var(--hero-logo-width); z-index: 2; pointer-events: none; transition: left 1100ms cubic-bezier(.3,0,.2,1), top 1100ms cubic-bezier(.3,0,.2,1), width 1100ms cubic-bezier(.3,0,.2,1); }
+@media (max-width: 650px) { .welcome-logo { --hero-logo-top: 17%; --hero-logo-left: 7%; --hero-logo-width: 86%; } }
+@media (max-height: 520px) and (min-width: 651px) { .welcome-logo { --hero-logo-top: 10%; --hero-logo-left: max(24%, calc(50% - 270px)); --hero-logo-width: min(52%, 540px); } }
+@media (max-width: 650px) and (max-height: 600px) { .welcome-logo { --hero-logo-top: 10%; } }
+@media (max-width: 600px) { .header-logo-slot { width: 140px; height: calc(140px * 145 / 565); } }
+.welcome-scene:is(.welcome-leaving, .welcome-explore) .welcome-logo { left: var(--header-logo-left, var(--hero-logo-left)); top: var(--header-logo-top, var(--hero-logo-top)); width: var(--header-logo-width, var(--hero-logo-width)); }
+.welcome-explore .welcome-logo { transition: none; }
+@media (prefers-reduced-motion: reduce) { .welcome-logo { transition: none; } }

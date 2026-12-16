@@ -1,0 +1,7 @@
+.scroll-remote { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 7px; background: transparent; }
+.scroll-remote button { display: grid; place-items: center; width: 24px; height: 24px; padding: 5px; opacity: 0.5; border: 1px solid #e8dc39; background: #fff88b; color: #302b50; }
+.scroll-remote button + button { border-top: 1px solid #d8ce4c; }
+.scroll-remote button:hover { opacity: 0.75; background: #fff35c; }
+.scroll-remote button:focus-visible { outline: 3px solid #302b50; outline-offset: -5px; }
+.scroll-remote svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-remote[aria-hidden=true] { visibility: hidden; }

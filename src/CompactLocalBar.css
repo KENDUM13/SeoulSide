@@ -1,0 +1,14 @@
+.local-tier-comparison { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-width: 0; }
+.personalized-summary .local-tier-comparison .local-tier-badge { margin: 0; flex-shrink: 0; }
+.compact-local-bar { position: relative; display: flex; align-items: center; gap: 10px; flex: 1; min-width: 70px; padding: 28px 0 20px; }
+.compact-local-track { position: relative; display: block; height: 4px; border-radius: 2px; background: #ddd7eb; flex: 1; margin-inline: 9px; }
+.compact-local-marker { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; background: #9a93a8; border: 2px solid #fff; }
+.compact-local-current { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 24px; height: 24px; z-index: 1; }
+.compact-local-current svg { display: block; width: 100%; height: 100%; }
+.compact-local-number { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; font-weight: 700; line-height: 16px; color: #302b45; font-variant-numeric: tabular-nums; }
+.compact-local-info { color: #7c728e; font-size: 16px; line-height: 20px; cursor: help; flex-shrink: 0; }
+.local-floating-info { position: fixed; z-index: 1000; display: block; width: max-content; max-width: min(260px, calc(100vw - 16px)); padding: 10px 14px; border: 1px solid #d8d1e6; border-radius: 12px; background: #fff; color: #302b45; box-shadow: 0 6px 24px #201e4c26; font-size: 12px; line-height: 1.65; font-weight: 500; text-align: left; white-space: pre-line; overflow-wrap: anywhere; pointer-events: none; }
+.local-floating-info.is-explanation { width: 320px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); font-size: 11px; }
+.compact-local-marker:focus-visible, .compact-local-current:focus-visible, .compact-local-info:focus-visible { outline: 2px solid #62548c; outline-offset: 3px; }
+
+.compact-local-caption { display: inline-flex; align-items: center; gap: 5px; position: absolute; top: 0; left: 9px; font-size: 10px; line-height: 16px; font-weight: 400; color: #8a839a; }
